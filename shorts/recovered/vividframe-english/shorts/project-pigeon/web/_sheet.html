@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0;background:#9bb"><canvas id="c" width="2400" height="1400"></canvas>
+<script type="module">
+import * as T from './toon.js';
+const g=document.getElementById('c').getContext('2d');
+const cell=(i,j,fn,dh=600)=>{g.save();g.translate(i*400,j*700);g.scale(400/600,400/600);fn(new T.Pen(g));g.restore();};
+try{
+cell(0,0,p=>T.pigeonSide(p,{expr:'focus'}));cell(1,0,p=>T.pigeonSide(p,{v:'speck',peck:1,expr:'focus'}));cell(2,0,p=>T.pigeonSide(p,{v:'brown',expr:'sheepish',look:-1}));
+cell(3,0,p=>T.pigeonFront(p,{expr:'proud',coo:0.5}));cell(4,0,p=>T.pigeonFront(p,{expr:'wink',wing:1}));cell(5,0,p=>T.pelicanSprite(p,{turn:1}));
+cell(0,1,p=>{p.g.scale(0.6,0.6);T.hFront(p,'skinner',{expr:'pleased',R:'finger',glint:1})});cell(1,1,p=>{p.g.scale(0.6,0.6);T.hFront(p,'usofficial',{expr:'deadpan',R:'stamp',propR:'stamp',stampY:0.8})});
+cell(2,1,p=>T.targetScreen(p,{arrow:-1,marks:[[200,320]]}));cell(3,1,p=>T.streetMap(p,{lock:1}));cell(4,1,p=>T.bombSprite(p,0.5,'squish'));cell(5,1,p=>T.pigeonSide(p,{harness:true,expr:'focus'}));
+window.done=1;}catch(e){window.err=e.stack;}
+</script></body></html>

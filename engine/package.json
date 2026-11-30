@@ -1,0 +1,39 @@
+{
+  "name": "pakka-stories-engine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Scene out/video.mp4",
+    "render:style1": "remotion render src/index.ts Style1Test out/style1-test.mp4",
+    "render:money": "remotion render src/index.ts MoneyStory out/money-story.mp4",
+    "render:tea": "remotion render src/index.ts TeaStory out/tea-story.mp4",
+    "render:tea2": "remotion render src/index.ts Tea2Story out/tea-story-v2.mp4",
+    "render:cine-test": "python tools/cine_render.py CineTest out/cine-test.mp4 1140"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/captions": "^4.0.541",
+    "@remotion/cli": "^4.0.541",
+    "@remotion/media-utils": "^4.0.541",
+    "@remotion/three": "^4.0.541",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.541",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

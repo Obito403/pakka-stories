@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#9bb"><canvas id="c" width="2400" height="2000"></canvas>
+<script type="module">
+import * as T from '../toon.js';
+const c=document.getElementById('c'), g=c.getContext('2d');
+const cell=(i,j,w,h,fn,dw=600,dh=1000)=>{g.save();g.translate(i*400,j*1000);g.scale(400/dw,(400*dh/dw)/dh);fn(new T.Pen(g));g.restore();};
+try{
+const hum=[['official',{expr:'proud',L:'chest',propL:'ledger',R:'finger',glint:1}],['catcher',{expr:'determined',L:'hold',propL:'lantern',R:'hold',propR:'tongs',sack:true}],['catcher2',{expr:'focused',R:'clap'}],['catcher3',{expr:'sly',L:'hold',propL:'scissors'}],['sweeper',{expr:'frown',R:'hold',propR:'broom'}],['aodai',{expr:'smile'}]];
+hum.forEach(([k,o],i)=>cell(i,0,0,0,p=>T.hFront(p,k,{seed:3+i,...o})));
+const r=[[p=>T.ratFront(p,{expr:'smirk'})],[p=>T.ratFront(p,{expr:'content',pose:'lounge'})],[p=>T.ratFront(p,{expr:'awkward',stump:true,lookX:1,lookY:1})],[p=>T.ratFront(p,{expr:'wink',stump:true,pose:'hold'})],[p=>T.ratSide(p,{phase:0.3})],[p=>T.poster(p,0)]];
+r.forEach(([fn],i)=>{g.save();g.translate(i*400,1000);g.scale(400/600,400/600);fn(new T.Pen(g));g.restore();});
+g.save();g.translate(0,1450);g.scale(0.5,0.5);T.coinFace(new T.Pen(g));g.translate(600,0);T.tallyBoard(new T.Pen(g),23,'20,000+');g.translate(600,0);T.glowEyes(new T.Pen(g),1,0);g.translate(600,0);T.letterSprite(new T.Pen(g));g.translate(600,0);T.nest(new T.Pen(g));g.translate(600,0);T.scissorShadow(new T.Pen(g),0.5);g.translate(600,0);T.teacup(new T.Pen(g));g.translate(600,0);T.loopTrack(new T.Pen(g));g.restore();
+window.done=1;}catch(e){window.err=e.stack;}
+</script></body></html>

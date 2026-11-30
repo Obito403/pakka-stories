@@ -1,0 +1,20 @@
+{
+  "name": "remotion-short-1",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pakka Stories Short 1 (1+1 FREE) migrated to Remotion: baked 3D plates + 2D characters + 2D graphics",
+  "scripts": {
+    "render:bench": "remotion render src/index.ts Bench10 out/bench10.mp4 --concurrency=2",
+    "render:full": "remotion render src/index.ts Short1 out/short1.mp4 --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.541",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.541"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.3.3"
+  }
+}
