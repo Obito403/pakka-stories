@@ -1,3 +1,12 @@
+## ZERO-TEXT AUTO-PRODUCTION (MANDATORY)
+Whenever the user attaches an audio file (.wav/.mp3) and provides a Tamil script (even with ZERO extra instructions or text):
+- Immediately run the full Pakka Stories pipeline without pausing for approval or choices.
+- Align the exact Tamil script to the audio for SRT.
+- Build/use scenes strictly following SKILL.md and MISTAKES_AND_QC.md.
+- Run qa.py and layout checks.
+- Render the final 1080p MP4 locally with: npx remotion render src/index.ts <CompositionName> out/<name>/<name>.mp4 --props=... --concurrency=2 --gl=angle (BT.709, yuv420p).
+- Print the final local file path when completed.
+
 # Pakka Stories: production rules
 
 Tamil YouTube channel. The owner's only recurring input is a final voice-over (WAV or MP3) and a matching SRT. When both arrive, produce the complete 1080p video automatically with the `/pakka-video` workflow (`~/.claude/skills/pakka-video/SKILL.md`). Do not ask for scene prompts, visuals, BGM, SFX, animation plans or editing instructions; those decisions are part of production. Ask only when an essential input is missing, a serious ambiguity cannot be resolved, or paid external access would be needed.
