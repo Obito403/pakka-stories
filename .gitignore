@@ -7,3 +7,14 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Engine scratch output (bundled tools, render chunks, stills, logs) and per-video audio that is not bundled
+engine/build/*.js
+engine/build/chunks/
+engine/build/stills-*/
+engine/build/*-intake.json
+engine/build/*.npy
+engine/build/*.log
+engine/public/*-bed*.wav
+engine/public/*-voice.wav
+!engine/public/pipetest-voice.wav
