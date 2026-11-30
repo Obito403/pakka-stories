@@ -2,7 +2,7 @@
 
 Usage: python tools/qa.py <name> <video.mp4> [stemsDir] [--start=S]
   --start=S  the mp4 is a test excerpt that begins S seconds into the voice-over (pipeline tests)
-Checks: 1920x1080, 30 fps, H.264 + audio, full decode, frame count, duration vs voice, black frames,
+Checks: 1920x1080, 30 fps, H.264 yuv420p tagged BT.709 (primaries, transfer, matrix, limited range) + audio, full decode, frame count, duration vs voice, black frames,
 long frozen stretches, voice sync and completeness (correlation in windows across the whole file),
 loudness and true peak, music/SFX margin under speech (needs stems), mix dropouts,
 subtitles (subs.json matches the authoritative SRT; brand subtitles switched on; cue timing vs the voice via
@@ -48,8 +48,11 @@ root = open("src/Root.tsx", encoding="utf-8").read()
 native = "--scale" not in open("tools/cine_render.py", encoding="utf-8").read()
 check("rendered natively at 1080p (composition 1920x1080, no --scale)", native and bool(re.search(r'width=\{1920\} height=\{1080\}', root)), "render settings checked; an upscale cannot be detected from pixels alone")
 check("H.264 yuv420p", v.get("codec_name") == "h264" and v.get("pix_fmt") == "yuv420p", f"{v.get('codec_name')} {v.get('pix_fmt')}")
+col = {k: v.get(k, "unknown") for k in ("color_primaries", "color_transfer", "color_space", "color_range")}
+check("BT.709 colour tags (primaries, transfer, matrix, tv range)", col == {"color_primaries": "bt709", "color_transfer": "bt709", "color_space": "bt709", "color_range": "tv"},
+      " ".join(f"{k}={x}" for k, x in col.items()) + ("" if col["color_space"] == "bt709" else ": re-render with tools/cine_render.py"))
 vdur = float(p.get("format", {}).get("duration", 0))
-nfr = int(sh(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", video]).stdout or 0)
+nfr = int(sh(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", video]).stdout.strip().strip(b",") or 0)
 voice = f"public/{name}-voice.wav"
 vodur = float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice]).stdout or 0)
 check("frame count matches duration", abs(nfr / 30 - vdur) < 0.1, f"{nfr} frames, {vdur:.2f}s")

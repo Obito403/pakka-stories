@@ -14,6 +14,8 @@ d = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0
 mi = f"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}"
 tmp = f[:-4] + ".master.mp4"
 run(["ffmpeg", "-v", "error", "-y", "-i", f, "-i", A, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+     # keep the BT.709 colour tags from cine_render.py (stream copy plus explicit container tags)
+     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
      "-af", f"loudnorm=I=-16:TP=-2:LRA=11:{mi},alimiter=limit=0.75:level=false:latency=true,aresample=48000",
      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp])
 os.replace(tmp, f)
