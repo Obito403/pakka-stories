@@ -123,6 +123,7 @@ mistakes panatha ok?"
 | 8.5 | bed.py ran out of memory (exit 137) on a 20-minute video | Chunked processing and `score_in_parts`. |
 | 8.6 | Audio render TimeoutError at frame 13073 | `--timeout=180000` on the audio pass (built into `cine_render.py`). |
 | 8.7 | SFX not synced | `cine.py cues <name>` writes cues from the shots; add accents at reveals only. |
+| 8.8 | Export came out yuvj420p, full range, BT.601 matrix, with no BT.709 tags (colours shift between players and on YouTube) | `cine_render.py` renders chunks with `--pixel-format=yuv420p --color-space=bt709`, tags the final MP4 BT.709 (stream + container), re-renders untagged chunks, and stops if the tags are missing. `qa.py` FAILs without BT.709. |
 
 ## 9. Rendering and machine
 
@@ -181,7 +182,7 @@ mistakes panatha ok?"
 ```
 [ ] python tools/master_audio.py <Comp> out/<name>/<name>.mp4
 [ ] python tools/stems.py <name> out/<name>
-[ ] python tools/qa.py <name> out/<name>/<name>.mp4 out/<name>   -> PASS: format 1920x1080 30 fps (Shorts 1080x1920),
+[ ] python tools/qa.py <name> out/<name>/<name>.mp4 out/<name>   -> PASS: format 1920x1080 30 fps (Shorts 1080x1920), yuv420p BT.709,
       frames, duration, decode, black frames, freeze, sync, voice bit-exact, loudness, peak, music margin, stems, subtitles,
       subtitle timing vs the voice (no part off by more than -0.25..+0.5 s), font coverage
 [ ] (optional) python <skill>/tools/calibrate_ref.py --compare out/<name>/<name>.mp4
