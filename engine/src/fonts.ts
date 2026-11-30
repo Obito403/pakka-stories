@@ -22,23 +22,28 @@ if (typeof document !== "undefined" && typeof FontFace !== "undefined") {
   const handle = delayRender("Loading bundled Tamil fonts");
   Promise.all(
     FACES.map(([family, file, weight]) => {
-      const face = new FontFace(family, `url('${staticFile(`fonts/${file}`)}') format('truetype')`, { weight });
-      return face.load().then(
-        (f) => { document.fonts.add(f); },
+      const src = `url('${staticFile(`fonts/${file}`)}') format('truetype')`;
+      const face = new FontFace(family, src, { weight });
+      // Same file under a private alias: the reference the applied() check compares against.
+      const ref = new FontFace(`PakkaRef ${family}`, src, { weight });
+      return Promise.all([face.load(), ref.load()]).then(
+        ([f, r]) => { document.fonts.add(f); document.fonts.add(r); },
         (e) => { throw new Error(`Font ${file} (${family} ${weight}) failed to load from public/fonts: ${e}`); },
       );
     }),
   )
     .then(() => {
       // document.fonts.check() alone returns true when nothing matches, so also prove the face is really applied:
-      // the probe text must measure differently with the bundled family than with the generic fallback alone.
+      // the probe text must measure the same with the family name as with a private alias of the bundled file.
+      // (Comparing against the generic fallback failed on Linux, where the fallback for Tamil is the identical
+      // system Noto Sans Tamil file. A Nirmala UI / tofu fallback still measures differently from the alias.)
       const ctx = document.createElement("canvas").getContext("2d");
       const applied = (family: string, weight: string, text: string) => {
         if (!ctx) return true;
         ctx.font = `${weight} 48px "${family}", monospace`;
         const withFace = ctx.measureText(text).width;
-        ctx.font = `${weight} 48px monospace`;
-        return Math.abs(withFace - ctx.measureText(text).width) > 0.5;
+        ctx.font = `${weight} 48px "PakkaRef ${family}", monospace`;
+        return Math.abs(withFace - ctx.measureText(text).width) <= 0.5;
       };
       const missing = FACES.filter(([family, , weight]) => {
         const probe = family.includes("Tamil") ? TAMIL_PROBE : "Pakka Stories 0123456789";
