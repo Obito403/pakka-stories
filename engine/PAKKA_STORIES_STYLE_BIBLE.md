@@ -227,7 +227,7 @@ The Style 1 characters and Murugesan's design stay. This does not mean photoreal
 
 ## 10. Technical output
 
-- 1920×1080 native, 16:9, 30 fps, H.264 yuv420p MP4, CRF 15, AAC 192 kbps.
+- 1920×1080 native, 16:9, 30 fps, H.264 yuv420p MP4 tagged BT.709 (primaries, transfer, matrix; limited range), CRF 15, AAC 192 kbps.
 - Never render at a lower resolution and upscale.
 - **Delivered next to the mp4:** voice, music and SFX stems plus the SRT.
 - Rendering is resumable and chunked on this machine (see `CLAUDE.md`).
