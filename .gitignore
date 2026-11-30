@@ -18,3 +18,4 @@ engine/build/*.log
 engine/public/*-bed*.wav
 engine/public/*-voice.wav
 !engine/public/pipetest-voice.wav
+engine/build/*-qa.json
