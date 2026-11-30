@@ -75,7 +75,7 @@ Ok "PYTHONUTF8=1 and PAKKA_HOME=$ProjectDir set for your user"
 
 # ---------------------------------------------------------------- 2. python packages
 Step 'Python packages'
-& python -m pip install --user --upgrade --disable-pip-version-check numpy scipy pillow psutil
+& python -m pip install --user --upgrade --disable-pip-version-check numpy scipy pillow psutil fonttools
 if ($LASTEXITCODE -ne 0) { throw 'pip install failed (see above).' }
 $raqm = (& python -c "from PIL import features;print(features.check('raqm'))").Trim()
 if ($raqm -eq 'True') { Ok 'Pillow with RAQM text shaping (exact Tamil widths)' } else { Warn 'Pillow has no RAQM: text-widths.py will warn; Tamil widths may be off a few %.' }
