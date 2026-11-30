@@ -1,10 +1,14 @@
 ## ZERO-TEXT AUTO-PRODUCTION (MANDATORY)
 Whenever the user attaches an audio file (.wav/.mp3) and provides a Tamil script (even with ZERO extra instructions or text):
 - Immediately run the full Pakka Stories pipeline without pausing for approval or choices.
-- Align the exact Tamil script to the audio for SRT.
-- Build/use scenes strictly following SKILL.md and MISTAKES_AND_QC.md.
-- Run qa.py and layout checks.
-- Render the final 1080p MP4 locally with: npx remotion render src/index.ts <CompositionName> out/<name>/<name>.mp4 --props=... --concurrency=2 --gl=angle (BT.709, yuv420p).
+- Build the SRT from the exact Tamil script (never rewrite or "correct" its text; no ASR):
+  1. Auto-generate an initial SRT: split the script into one-line cues at sentence and clause breaks, then spread the cues over the voice's speech time in proportion to their character counts (from the first speech onset to the last speech offset, measured with ffmpeg). Save it as `build/<name>-initial.srt`.
+  2. `python tools/vo-intake.py <voice> build/<name>-initial.srt <name> --apply` (copies the voice bit-exact, writes `src/<name>/narration.srt`, runs prep and visemes).
+  3. `python tools/srt-align.py <name> --apply` snaps cue boundaries to the real pauses in the voice. Check its before/after onset report and spot-check a few cues against the audio.
+- Build/use scenes strictly following [`../SKILL.md`](../SKILL.md) and [`../MISTAKES_AND_QC.md`](../MISTAKES_AND_QC.md) (both in the repo root), plus the rest of this file.
+- Run the layout checks (`python tools/cine.py check <name>`) before rendering and `qa.py` after.
+- Render the final 1080p MP4 locally with `python tools/cine_render.py <CompositionName> out/<name>/<name>.mp4 <frames> --crf=15 --concurrency=2` (resumable chunks; H.264, yuv420p, BT.709). Software GL (`swangle`) is the default; `PAKKA_GL=angle` also works on this machine.
+- Master the loudness with `python tools/master_audio.py <CompositionName> out/<name>/<name>.mp4` (-16 LUFS, true peak below -2 dBTP), then run `tools/stems.py` and `python tools/qa.py <name> out/<name>/<name>.mp4 out/<name>`.
 - Print the final local file path when completed.
 
 # Pakka Stories: production rules
