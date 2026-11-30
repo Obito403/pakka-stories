@@ -70,3 +70,6 @@ export const CRAFT_MAKER: CharacterSpec = { skin: "#B5784C", skinS: "#965F38", t
 export const MILLER: CharacterSpec = { skin: "#9C6643", skinS: "#7F4F31", top: "shirt", tc: "#8FA3B1", pocket: true, bottom: "pants", bc: "#3D405B", shoe: "#2a1a10", hair: "side", mous: "#1a1a1a" };
 export const KILN_MAN: CharacterSpec = { skin: "#6E4228", skinS: "#55311C", top: "banian", tc: "#D9D4C7", bottom: "veshti", hair: "greyShort", mous: "#ddd", towel: true };
 export const CARBON_MGR: CharacterSpec = { skin: "#B97A4D", skinS: "#9A6237", top: "shirt", tc: "#F2EDE4", long: true, pocket: true, bottom: "pants", bc: "#2B3A55", shoe: "#111", hair: "side", glasses: true, idtag: true };
+
+// UPI outage explainer (2026-11-30): Vijay, a young office-goer in a navy-checked shirt with a laptop bag (new design).
+export const VIJAY: CharacterSpec = { skin: "#A0663E", skinS: "#84502D", top: "shirt", tc: "#3D7DCA", long: true, pocket: true, bottom: "pants", bc: "#3B3B3B", shoe: "#2a1a10", hair: "side", mous: "#1a1a1a", idtag: true, bag: "laptop", glasses: true };

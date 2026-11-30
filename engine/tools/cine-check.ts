@@ -10,28 +10,33 @@ import { PIPE_SHOTS } from "../src/pipetest/shots";
 import { HEALTH_SHOTS } from "../src/health/shots";
 import { SAM2_SHOTS } from "../src/sam2/shots";
 import { SHELL_SHOTS } from "../src/shell/shots";
+import { UPI_SHOTS } from "../src/upi/shots";
 import { CINE_TEST } from "../src/cine/test/shots";
 
-const VIDEOS: Record<string, CineShot[]> = { test: CINE_TEST, tea3: TEA3_SHOTS, idli: IDLI_SHOTS, pipetest: PIPE_SHOTS, health: HEALTH_SHOTS, sam2: SAM2_SHOTS, shell: SHELL_SHOTS }
+const VIDEOS: Record<string, CineShot[]> = { test: CINE_TEST, tea3: TEA3_SHOTS, idli: IDLI_SHOTS, pipetest: PIPE_SHOTS, health: HEALTH_SHOTS, sam2: SAM2_SHOTS, shell: SHELL_SHOTS, upi: UPI_SHOTS }
 // Videos with burned-in brand subtitles: scene units kept clear at the bottom (196 px at 1080p)
-const SUBBAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60 };
-const PX: Record<string, number> = { tea3: 1.45, idli: 1.45, pipetest: 1.45, health: 1.45, sam2: 1.45, shell: 1.45 };
+const SUBBAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60, upi: 82 };
+const PX: Record<string, number> = { tea3: 1.45, idli: 1.45, pipetest: 1.45, health: 1.45, sam2: 1.45, shell: 1.45, upi: 1.45 };
 const name = process.argv[2] ?? "test";
 const SHOTS = VIDEOS[name], VP = PX[name] ?? 1;
 
 // Topic-bound assets: each was drawn for one topic (labels, objects) and must not leak into another video.
-const TOPIC: Record<string, string> = { tea3: "tea", idli: "idli", pipetest: "retail", health: "health", sam2: "tea", shell: "tea" };
+const TOPIC: Record<string, string> = { tea3: "tea", idli: "idli", pipetest: "retail", health: "health", sam2: "tea", shell: "tea", upi: "upi" };
 const OWNER: Record<string, string> = {
   serve: "tea", sip: "tea", kettle: "tea", flask: "tea", carry: "tea", cup: "tea", glass: "tea", vada: "tea", aathu: "tea", pourMacro: "tea", cupStack: "tea",
   teaStreet: "tea", storeRoom: "tea", stallMacro: "tea", stallInside: "tea", snackStall: "tea", boardWall: "tea", deskTop: "tea", flaskStand: "tea", crate: "tea", items: "tea", pots: "tea",
   packet: "idli", grinder: "idli", idli: "idli", grind: "idli", kitchenMacro: "idli", smallUnit: "idli", idliWall: "idli", maavuBoard: "idli", soakPot: "idli", idliCooker: "idli", sackRow: "idli", kitchen: "idli",
 };
+// Narrated exceptions: another topic's assets are allowed only inside these time windows, where the narration itself is
+// about them (UPI video: the opening is at a tea stall, "டீ கடையில ஒரு டீ குடிச்சிட்டு", 0-15 s).
+const ALLOW: Record<string, [number, number, string][]> = { upi: [[0, 15.04, "tea"]] };
+const allowed = (s: CineShot, owner: string) => (ALLOW[name] ?? []).some(([a, b, o]) => o === owner && s.start >= a && s.end <= b);
 if (TOPIC[name]) for (const s of SHOTS) {
   const j = JSON.stringify(s), used = new Set<string>();
   for (const m of j.matchAll(/"(?:act|kind|model|name)":"(\w+)"/g)) used.add(m[1]);
   for (const m of j.matchAll(/,"(\w+)"\]/g)) used.add(m[1]);
   if (/"cup":true/.test(j)) used.add("cup");
-  for (const u of used) if (OWNER[u] && OWNER[u] !== TOPIC[name]) console.log(`[${s.start}-${s.end}] TOPIC LEFTOVER: ${u} belongs to the ${OWNER[u]} video`);
+  for (const u of used) if (OWNER[u] && OWNER[u] !== TOPIC[name] && !allowed(s, OWNER[u])) console.log(`[${s.start}-${s.end}] TOPIC LEFTOVER: ${u} belongs to the ${OWNER[u]} video`);
 }
 if (!SHOTS) throw new Error(`Unknown video ${name}`);
 type Box = { l: number; t: number; r: number; b: number };

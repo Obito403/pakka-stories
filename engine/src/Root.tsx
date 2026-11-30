@@ -12,6 +12,7 @@ import { PipeTest } from "./pipetest/PipeTest";
 import { HealthStory } from "./health/HealthStory";
 import { Sam2Story } from "./sam2/Sam2Story";
 import { ShellStory } from "./shell/ShellStory";
+import { UpiStory } from "./upi/UpiStory";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => (
     width={1920}
     height={1080}
   />
+  <Composition id="UpiStory" component={UpiStory} durationInFrames={2976} fps={30} width={1920} height={1080} />
   <Composition id="ShellStory" component={ShellStory} durationInFrames={17400} fps={30} width={1920} height={1080} />
   <Composition id="Sam2Story" component={Sam2Story} durationInFrames={37598} fps={30} width={1920} height={1080} />
   <Composition id="HealthStory" component={HealthStory} durationInFrames={19301} fps={30} width={1920} height={1080} />

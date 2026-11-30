@@ -8,7 +8,8 @@ import { Gfx3, gfx3Box } from "./gfx3";
 import { Set4, signBoxes4 } from "./sets4";
 import { Set5, signBoxes5 } from "./sets5";
 import { Set6, signBoxes6 } from "./sets6";
-export const allSigns = (s: AnySet | Set3 | Set4 | Set5 | Set6) => [...signBoxes(s as AnySet), ...signBoxes3(s as Set3), ...signBoxes4(s as Set4), ...signBoxes5(s as Set5), ...signBoxes6(s as Set6)];
+import { Set7, signBoxes7 } from "./sets7";
+export const allSigns = (s: AnySet | Set3 | Set4 | Set5 | Set6 | Set7) => [...signBoxes(s as AnySet), ...signBoxes3(s as Set3), ...signBoxes4(s as Set4), ...signBoxes5(s as Set5), ...signBoxes6(s as Set6), ...signBoxes7(s as Set7)];
 
 export type Box = { l: number; t: number; r: number; b: number };
 export type Item = { n: string; box: Box; must: boolean };

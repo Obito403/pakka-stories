@@ -18,7 +18,7 @@ export type Gfx =
   | Base & { kind: "notebook"; w?: number; h?: number; rot?: number; lines: { at: number; text: string; mark?: "check" | "cross" }[]; tally?: { at: number; n: number; dur: number } ; title?: string }
   | Base & { kind: "noteTower"; steps: { at: number; value: number }[]; max: number; label?: string; h?: number; color?: string }
   | Base & { kind: "stamp"; title: string; mark: string; markAt: number; }
-  | Base & { kind: "qr" ; scanAt: number }
+  | Base & { kind: "qr" ; scanAt: number; fail?: boolean } // fail (opt-in): the scan ends on a red "payment failed" cross instead of the green tick
   | Base & { kind: "wallClock"; from: number; to: number; dur: number; glow?: boolean }
   | Base & { kind: "items"; list: { at: number; item: "stove" | "pot" | "strainer" | "flask" | "cup" | "bench" | "board"; dx: number }[] }
   | Base & { kind: "pin"; n: string; color?: string }
@@ -95,7 +95,7 @@ export const GfxView: React.FC<{ g: Gfx; t: number; f: number }> = ({ g, t, f })
   if (g.kind === "qr") {
     const k = pop(t, g.at), sc = interpolate(t, [g.scanAt, g.scanAt + 0.7], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }), ok = pop(t, g.scanAt + 0.8), cells = Array.from({ length: 49 });
     return <g transform={`${T} scale(${k})`} opacity={op}><ellipse cy={126} rx={84} ry={10} fill="#000" opacity={0.3} /><path d="M-66 -110 H66 V116 H-66Z" fill="#1E5AA8" /><rect x={-54} y={-92} width={108} height={108} fill="#fff" />{cells.map((_, i) => { const x = i % 7, y = Math.floor(i / 7), corner = (x < 2 && y < 2) || (x > 4 && y < 2) || (x < 2 && y > 4); return corner || (i * 37 + 11) % 5 > 1 ? <rect key={i} x={-48 + x * 14} y={-86 + y * 14} width={13} height={13} fill={D} /> : null; })}<text y={60} textAnchor="middle" fontSize={32} fontWeight={800} fill="#fff" fontFamily={FONT}>UPI</text>
-      <g transform={`translate(${250 - 118 * sc} ${70 - 20 * sc}) rotate(-8)`}><rect x={-38} y={-68} width={76} height={136} rx={10} fill="#222" /><rect x={-32} y={-60} width={64} height={120} fill={ok > 0 ? "#2E8B57" : "#7FDBFF"} />{ok > 0 && <path d={`M-14 0 L-3 12 L16 -14`} stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" transform={`scale(${ok})`} />}</g></g>;
+      <g transform={`translate(${250 - 118 * sc} ${70 - 20 * sc}) rotate(-8)`}><rect x={-38} y={-68} width={76} height={136} rx={10} fill="#222" /><rect x={-32} y={-60} width={64} height={120} fill={ok > 0 ? (g.fail ? "#C0392B" : "#2E8B57") : "#7FDBFF"} />{ok > 0 && !g.fail && <path d={`M-14 0 L-3 12 L16 -14`} stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" transform={`scale(${ok})`} />}{ok > 0 && g.fail && <path d="M-13 -13 L13 13 M13 -13 L-13 13" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" transform={`scale(${ok})`} />}</g></g>;
   }
   if (g.kind === "wallClock") {
     const k = pop(t, g.at), h = interpolate(t, [g.at + 0.2, g.at + 0.2 + g.dur], [g.from, g.to], clamp), a = (h / 12) * 360, m = (h % 1) * 360;

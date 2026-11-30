@@ -9,6 +9,7 @@ import { Gfx2, GfxView2 } from "./gfx2";
 import { BrandSubs, LineSubs } from "./BrandSubs";
 import { buildSet5, Set5 } from "./sets5";
 import { buildSet6, Set6, PROP6, Prop6, Prop6View } from "./sets6";
+import { buildSet7, Set7 } from "./sets7";
 import { buildSet4, Set4, PROP4, Prop4, Prop4View } from "./sets4";
 import { Gfx3, GfxView3, textW } from "./gfx3";
 import { buildSet3, Prop3, Prop3View, PROP3, Set3 } from "./sets3";
@@ -18,7 +19,7 @@ import { camera, CamKey, CineActor, depth, layerTransform, place, pose, VoiceDat
 // Renderer for the cinematic format. The older StoryVideo stays as it is for completed videos.
 export type Transition = { kind: "cut" | "dissolve" | "fade" | "whip" | "wipe"; dur?: number };
 export type CineShot = {
-  start: number; end: number; set: AnySet | Set3 | Set4 | Set5 | Set6; actors?: CineActor[]; props?: (AnyProp | Prop3 | Prop4 | Prop6)[]; gfx?: (Gfx | Gfx2 | Gfx3)[];
+  start: number; end: number; set: AnySet | Set3 | Set4 | Set5 | Set6 | Set7; actors?: CineActor[]; props?: (AnyProp | Prop3 | Prop4 | Prop6)[]; gfx?: (Gfx | Gfx2 | Gfx3)[];
   parallax?: number; // depth exaggeration for this shot; default comes from the video
   cam?: CamKey[]; handheld?: number; fx?: Fx[]; sprites?: Sprite[]; overlays?: Overlay[];
   out?: Transition;   // how this shot hands over to the next
@@ -47,7 +48,7 @@ const Stage: React.FC<{ shot: CineShot; t: number; frame: number; voice: VoiceDa
   const cam = camera(shot.cam, t, actors, shot.handheld ?? 0.9);
   cam.x += offX;
   const px = shot.parallax ?? videoPx, D = (d: number) => depth(d, px);
-  const layers = buildSet6(shot.set as Set6, frame, t) ?? buildSet5(shot.set as Set5, frame, t) ?? buildSet4(shot.set as Set4, frame, t) ?? buildSet3(shot.set as Set3, frame, t) ?? buildAnySet(shot.set as AnySet, frame, t);
+  const layers = buildSet7(shot.set as Set7, frame, t) ?? buildSet6(shot.set as Set6, frame, t) ?? buildSet5(shot.set as Set5, frame, t) ?? buildSet4(shot.set as Set4, frame, t) ?? buildSet3(shot.set as Set3, frame, t) ?? buildAnySet(shot.set as AnySet, frame, t);
   const rain = !!shot.set.rain;
   const frontLine = Math.min(9999, ...layers.filter((l) => l.front).map((l) => l.front!));
   const hiddenBy = (floor: number) => floor <= frontLine && frontLine < 9999;
