@@ -23,7 +23,8 @@ const panel = (w: number, h: number, k = 1) => <g><rect x={4} y={6} width={w} he
 
 // Simple 40x40 icons centred on 0,0
 export type Icon = "dna" | "rupee" | "hospital" | "work" | "food" | "city" | "run" | "smoke" | "drink" | "sleep" | "sugar" | "heart" | "knee" | "eye" | "family" | "chair" | "street"
-  | "pill" | "sun" | "water" | "protein" | "fiber" | "vitamin" | "grain" | "grip" | "walk" | "fall" | "weight" | "tasks" | "tv" | "phone" | "bike" | "stairs" | "doctor" | "dumbbell" | "band" | "balance" | "clock" | "in" | "jp" | "kr" | "test" | "shell" | "bowl" | "powder" | "fire" | "carbon" | "truck" | "filter" | "gold";
+  | "pill" | "sun" | "water" | "protein" | "fiber" | "vitamin" | "grain" | "grip" | "walk" | "fall" | "weight" | "tasks" | "tv" | "phone" | "bike" | "stairs" | "doctor" | "dumbbell" | "band" | "balance" | "clock" | "in" | "jp" | "kr" | "test" | "shell" | "bowl" | "powder" | "fire" | "carbon" | "truck" | "filter" | "gold"
+  | "bus" | "auto" | "cart" | "veg" | "car" | "atm" | "cash" | "qr" | "wifi" | "delivery" | "shop" | "backbone"; // UPI video (opt-in additions)
 export const icon = (n: Icon, c = GOLD): React.ReactNode => {
   const S = { stroke: c, strokeWidth: 3.2, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (n) {
@@ -73,6 +74,18 @@ export const icon = (n: Icon, c = GOLD): React.ReactNode => {
     case "truck": return <g {...S}><rect x={-18} y={-8} width={22} height={14} /><path d="M4 -4 H12 L18 2 V6 H4Z" /><circle cx={-10} cy={10} r={4} /><circle cx={10} cy={10} r={4} /></g>;
     case "filter": return <g {...S}><rect x={-10} y={-18} width={20} height={30} rx={4} /><path d="M-8 2 H8" /><path d="M0 12 V18" stroke="#7FC8F8" /></g>;
     case "gold": return <g><path d="M-16 10 L-10 -2 H10 L16 10Z" fill={c} /><path d="M-6 -2 L-2 -12 H6 L10 -2Z" fill={c} opacity={0.8} /></g>;
+    case "bus": return <g {...S}><rect x={-18} y={-16} width={36} height={28} rx={5} /><path d="M-18 -2 H18 M-12 -10 H12" strokeWidth={2.2} /><circle cx={-10} cy={15} r={3.5} /><circle cx={10} cy={15} r={3.5} /></g>;
+    case "auto": return <g {...S}><path d="M-18 10 V-4 Q-14 -18 4 -18 H10 Q18 -18 18 -6 V10Z" /><path d="M-6 -18 V10 M4 -10 H14" strokeWidth={2.2} /><circle cx={-12} cy={13} r={4} /><circle cx={12} cy={13} r={4} /></g>;
+    case "cart": return <g {...S}><path d="M-20 -14 H-12 L-6 8 H14 L18 -8 H-10" /><circle cx={-4} cy={15} r={3} /><circle cx={12} cy={15} r={3} /></g>;
+    case "veg": return <g {...S}><path d="M-6 16 Q-18 2 -8 -8 Q2 -14 6 -2 Q14 12 -6 16Z" stroke={GREEN} /><path d="M6 -2 L14 -16 M8 -6 L18 -10" stroke={GREEN} strokeWidth={2.2} /><circle cx={10} cy={8} r={7} stroke={RED} /></g>;
+    case "car": return <g {...S}><path d="M-20 8 V0 L-12 -12 H10 L18 0 V8Z" /><path d="M-12 0 H16 M-1 -12 V0" strokeWidth={2.2} /><circle cx={-10} cy={11} r={4} /><circle cx={10} cy={11} r={4} /></g>;
+    case "atm": return <g {...S}><rect x={-16} y={-18} width={32} height={36} rx={3} /><rect x={-10} y={-12} width={20} height={12} strokeWidth={2.2} /><path d="M-10 8 H10" strokeWidth={4} /></g>;
+    case "cash": return <g {...S}><rect x={-20} y={-11} width={40} height={22} rx={3} stroke={GREEN} /><circle r={6} stroke={GREEN} /><path d="M-14 -5 V5 M14 -5 V5" strokeWidth={2} stroke={GREEN} /></g>;
+    case "qr": return <g {...S}><rect x={-16} y={-16} width={12} height={12} /><rect x={4} y={-16} width={12} height={12} /><rect x={-16} y={4} width={12} height={12} /><path d="M6 6 H10 M14 6 V10 M6 14 H16" strokeWidth={2.6} /></g>;
+    case "wifi": return <g {...S}><path d="M-18 -4 Q0 -20 18 -4 M-11 3 Q0 -7 11 3 M-4 10 Q0 7 4 10" /><path d="M-20 -18 L20 18" stroke={RED} strokeWidth={3.5} /></g>;
+    case "delivery": return <g {...S}><rect x={-16} y={-16} width={22} height={18} rx={2} /><circle cx={-10} cy={12} r={5} /><circle cx={12} cy={12} r={5} /><path d="M-10 12 H12 L8 0 H14" /></g>;
+    case "shop": return <g {...S}><path d="M-18 -8 L-14 -18 H14 L18 -8Z" /><path d="M-16 -8 V16 H16 V-8 M-6 16 V4 H6 V16" /></g>;
+    case "backbone": return <g {...S}><path d="M0 -20 V20" strokeWidth={2} />{[-16, -8, 0, 8, 16].map((y) => <rect key={y} x={-7} y={y - 3} width={14} height={6} rx={3} />)}</g>;
     case "test": return <g {...S}><rect x={-14} y={-18} width={28} height={36} rx={3} /><path d="M-8 -6 H8 M-8 2 H8 M-8 10 H2" strokeWidth={2.2} /></g>;
     case "in": return <g><rect x={-20} y={-14} width={40} height={9.3} fill="#FF9933" /><rect x={-20} y={-4.7} width={40} height={9.3} fill="#fff" /><rect x={-20} y={4.6} width={40} height={9.4} fill="#138808" /><circle r={3.6} fill="none" stroke="#000080" strokeWidth={1.2} /></g>;
     case "jp": return <g><rect x={-20} y={-14} width={40} height={28} fill="#fff" stroke="#ddd" /><circle r={8} fill="#BC002D" /></g>;

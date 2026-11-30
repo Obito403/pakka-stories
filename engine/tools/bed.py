@@ -3,6 +3,7 @@ import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__
 import os, re, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "growkaz-stickman-studio", "audio"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "growkaz-audio"))  # the kit as bundled in this repo
 from music import render_score
 from sfx import make
 from dsp import SR, write_wav, db, place
@@ -190,6 +191,24 @@ if VIDEO == "shell":  # coconut-shell investigation: fast, punchy
     ]
     EXTRA = [tuple(x) for x in json.load(open("build/shell-cues.json"))]
     EXTRA += [(0.8, "impact", -16), (9.7, "hit", -16), (11.6, "impact", -17), (31.4, "riser", -22), (35.4, "hit", -16), (75.2, "shimmer", -16), (139.8, "shimmer", -16), (214.7, "shimmer", -16), (275.3, "shimmer", -16), (368.3, "shimmer", -16), (449.7, "impact", -17), (524.2, "ding", -15), (578.0, "ding", -16)]
+    SKIP = set()
+    DUCK, STEMS = True, True
+
+if VIDEO == "upi":  # UPI outage explainer (1:39): relatable morning, frustration, tension at the ATM, reflective ending
+    import json
+    TOTAL = 99.2
+    SHOTS_FILE, OUT, SEED = None, "public/upi-bed.wav", 71
+    plan = [
+        {"start": 0, "end": 5.2, "mood": "playful", "intensity": 0.32},
+        {"start": 5.2, "end": 20.1, "mood": "tension", "intensity": 0.28},
+        {"start": 20.1, "end": 37.9, "mood": "mystery", "intensity": 0.3},
+        {"start": 37.9, "end": 51.5, "mood": "sad", "intensity": 0.28},
+        {"start": 51.5, "end": 73.3, "mood": "tension", "intensity": 0.32},
+        {"start": 73.3, "end": 84.6, "mood": "mystery", "intensity": 0.28},
+        {"start": 84.6, "end": TOTAL, "mood": "hopeful", "intensity": 0.36},
+    ]
+    EXTRA = [tuple(x) for x in json.load(open("build/upi-cues.json"))]
+    EXTRA += [(6.4, "hit", -16), (13.15, "hit", -17), (20.0, "riser", -22), (24.8, "impact", -17), (61.0, "impact", -16), (73.3, "shimmer", -17), (87.2, "ding", -15), (98.1, "ding", -16)]
     SKIP = set()
     DUCK, STEMS = True, True
 

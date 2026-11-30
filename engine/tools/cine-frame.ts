@@ -10,11 +10,12 @@ import { PIPE_RAW } from "../src/pipetest/shots";
 import { HEALTH_RAW } from "../src/health/shots";
 import { SAM2_RAW } from "../src/sam2/shots";
 import { SHELL_RAW } from "../src/shell/shots";
+import { UPI_RAW } from "../src/upi/shots";
 
-const VIDEOS: Record<string, { shots: CineShot[]; px: number; out: string }> = { tea3: { shots: TEA3_RAW, px: 1.45, out: "src/tea3/cams.json" }, idli: { shots: IDLI_RAW, px: 1.45, out: "src/idli/cams.json" }, pipetest: { shots: PIPE_RAW, px: 1.45, out: "src/pipetest/cams.json" }, health: { shots: HEALTH_RAW, px: 1.45, out: "src/health/cams.json" }, sam2: { shots: SAM2_RAW, px: 1.45, out: "src/sam2/cams.json" }, shell: { shots: SHELL_RAW, px: 1.45, out: "src/shell/cams.json" } };
+const VIDEOS: Record<string, { shots: CineShot[]; px: number; out: string }> = { tea3: { shots: TEA3_RAW, px: 1.45, out: "src/tea3/cams.json" }, idli: { shots: IDLI_RAW, px: 1.45, out: "src/idli/cams.json" }, pipetest: { shots: PIPE_RAW, px: 1.45, out: "src/pipetest/cams.json" }, health: { shots: HEALTH_RAW, px: 1.45, out: "src/health/cams.json" }, sam2: { shots: SAM2_RAW, px: 1.45, out: "src/sam2/cams.json" }, shell: { shots: SHELL_RAW, px: 1.45, out: "src/shell/cams.json" }, upi: { shots: UPI_RAW, px: 1.45, out: "src/upi/cams.json" } };
 const v = VIDEOS[process.argv[2] ?? "tea3"];
 // Videos with burned-in brand subtitles keep story objects out of the bottom band (scene units at z = 1)
-const BAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60 };
+const BAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60, upi: 82 };
 const band = BAND[process.argv[2] ?? ""] ?? 0;
 const times = (s: CineShot) => Array.from({ length: 9 }, (_, i) => s.start + 0.04 + ((s.end - s.start - 0.08) * i) / 8);
 
