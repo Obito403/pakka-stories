@@ -84,7 +84,7 @@ Run everything from `%PAKKA_HOME%` (`cd $env:PAKKA_HOME` in PowerShell). `<name>
    - Register it in `src\Root.tsx` with `durationInFrames = ceil(voice seconds × 30)`.
    - Add new cast to `src\characters\cast.ts`.
    - Use only topic objects (no tea acts outside tea topics). Missing assets become new opt-in sets, props, acts or bakes (`python tools\bake3d.py <newModel>`).
-   - Then run `python tools\text-widths.py <name>`.
+   - Then run `python tools\text-widths.py <name>` and `python tools\font_check.py <name>`. A font check FAIL (a letter or sign missing from the bundled fonts) blocks the render; listed symbols/emoji use a system font, so check them in stills.
 4. **Layout until clean.**
    - Add `<name>` to `VIDEOS` in `tools\cine-frame.ts`, `cine-check.ts` and `cine-cues.ts`, and to `TOPIC`/`SUBBAND` (82) in `cine-check.ts`.
    - Run `python tools\cine.py frame <name>`, then `python tools\cine.py check <name>`. Fix every item it reports.

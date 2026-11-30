@@ -49,7 +49,7 @@ mistakes panatha ok?"
 | 3.10 | Flying label hit the ₹ value | Tea 2 cupMeter | Animate paths must be checked against static graphics too. |
 | 3.11 | Labels cropped by camera moves | Engine reel | Labels at y ≥ 108 in story sets; 22-unit top margin; photo cards registered as sign boxes. |
 | 3.12 | Text-first videos | Videos 1–2 | Characters, acting, motion graphics and objects instead of text. Text cards are a last resort; only short key numbers or labels. |
-| 3.13 | Windows font fallback (new risk) | — | Windows has no Noto Sans Tamil; Chromium would fall back to Nirmala UI and widths would drift. The engine now loads the bundled fonts (`src/fonts.ts`); `setup.ps1` also installs them. |
+| 3.13 | Windows font fallback (new risk) | — | Windows has no Noto Sans Tamil; Chromium would fall back to Nirmala UI and widths would drift. The engine now loads the bundled fonts (`src/fonts.ts`); `setup.ps1` also installs them. A font that fails to load now cancels the render (no silent fallback), and `tools/font_check.py` fails on any letter missing from the bundled fonts. |
 
 ## 4. Characters, acting and outlines
 
@@ -161,6 +161,7 @@ mistakes panatha ok?"
 [ ] intake: python tools/vo-intake.py <voice> <srt> <name>   -> not BLOCKED; warnings reported to the owner
 [ ] shots.ts has the beat map; every beat has a visual idea, camera, graphics, transition, sound cue
 [ ] python tools/text-widths.py <name>  and  registerTextW(textw) in the wrapper
+[ ] python tools/font_check.py <name>   -> PASS (every letter in the bundled fonts); symbols/emoji it lists checked in stills
 [ ] shots mapped through fixShot (chairs, upright seating, locked camera on text shots, nods) and autoPlaceLabels
 [ ] python tools/cine.py frame <name>   then   python tools/cine.py check <name>   -> nothing reported
       (FACE, SIGN, SUBTITLE BAND, OFF FRAME, OVERLAP, TOPIC LEFTOVER, REPEATED, STATIC)
@@ -182,7 +183,8 @@ mistakes panatha ok?"
 [ ] python tools/master_audio.py <Comp> out/<name>/<name>.mp4
 [ ] python tools/stems.py <name> out/<name>
 [ ] python tools/qa.py <name> out/<name>/<name>.mp4 out/<name>   -> PASS: format 1920x1080 30 fps (Shorts 1080x1920), yuv420p BT.709,
-      frames, duration, decode, black frames, freeze, sync, voice bit-exact, loudness, peak, music margin, stems, subtitles
+      frames, duration, decode, black frames, freeze, sync, voice bit-exact, loudness, peak, music margin, stems, subtitles,
+      subtitle timing vs the voice (no part off by more than -0.25..+0.5 s), font coverage
 [ ] (optional) python <skill>/tools/calibrate_ref.py --compare out/<name>/<name>.mp4
 [ ] stills sampled every ~10 s across the REAL export, checked against §11's visual list
 [ ] fix every FAIL: delete only the affected chunks in build/chunks/<Comp>/ and re-run cine_render.py
