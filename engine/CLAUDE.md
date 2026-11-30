@@ -93,7 +93,7 @@ GrowKaz Stickman is used for audio and wherever else it fits, but its stickmen a
 | Photos (owner-supplied) | set `{ name: "photo", src, card?, credit }` | 16:9 images fill the frame; 4:5 images sit in a brand card (`card: "left"/"right"`) with a slow zoom inside the frame and the other half free for graphics. Use `credit: "AI illustration"` for AI images. The wrapper must preload photos with `delayRender` (see `src/sam2/Sam2Story.tsx`). Never download photos of real people yourself |
 | Label auto-placement | `autoplace.ts` | `autoPlaceLabels(shot, px, band)`: keeps each label off faces, bodies, signs, graphics, frame edges and the subtitle band, shrinking it if needed. Map shots through it after `fixShot` |
 | Brand subtitles | `BrandSubs.tsx` | `subtitles subStyle="brand"` on `CineVideo`: the exact SRT text on a Navy/Ivory/Gold panel. `SUB_BAND` is the reserved bottom band |
-| Pipeline tools | `tools/` | `vo-intake.py` (validates VO + SRT, joins split decimals only when cues touch, removes stuttered repeats, drops a restarted second copy of the SRT and trims glued tail words), `srt-align.py` (re-times an approximate SRT to the voice; check the result), `text-widths.py` (real text widths), `qa.py` (export QA), `stems.py`, `master_audio.py`, `contact-sheet.py`; `bed.py` `DUCK`/`STEMS`, long videos render the score in parts |
+| Pipeline tools | `tools/` | `vo-intake.py` (validates VO + SRT, joins split decimals only when cues touch, removes stuttered repeats, drops a restarted second copy of the SRT and trims glued tail words), `srt-align.py` (re-times an approximate SRT to the voice; check the result), `text-widths.py` (real text widths), `font_check.py` (every character is in the bundled fonts; run before rendering), `srt_timing.py` (subtitle cues vs the voice, used by `qa.py`), `qa.py` (export QA), `stems.py`, `master_audio.py`, `contact-sheet.py`; `bed.py` `DUCK`/`STEMS`, long videos render the score in parts |
 | Story objects | shot `gfx` (`gfx.tsx`) | `coinRow`, `pourMacro`, `priceBoard`, `notebook` (with `tally`), `noteTower`, `stamp`, `qr`, `wallClock`, `items`, `pin`, `pots` |
 | Selective 3D | shot `sprites` | `coin`, `glass`, `gas`, `notes`, `kettle`, `vada`, `milk`, baked to PNG loops. Add a model in `Bake3D.tsx` and `MODELS`, then `python tools/bake3d.py <model>` |
 
@@ -115,7 +115,7 @@ GrowKaz Stickman is used for audio and wherever else it fits, but its stickmen a
 
 Do not claim success without verifying the rendered file. Report anything unchecked.
 
-- [ ] `tools/qa.py` reports PASS: format, frames, duration, decode, black frames, sync, voice intact, loudness, peak, music margin, stems, subtitles.
+- [ ] `tools/qa.py` reports PASS: format, frames, duration, decode, black frames, sync, voice intact, loudness, peak, music margin, stems, subtitles, subtitle timing vs the voice, font coverage.
 - [ ] Stills across the whole video: every visual matches its narration, characters and props are consistent, nothing looks flat, outlines are clean, text sits inside its boards, transactions run the right way, sizes are real, and there are no topic leftovers.
 - [ ] Signs, text, characters and important props stay inside the safe frame through camera moves (layout check + stills).
 - [ ] Say plainly if no one has watched the full video in motion yet.

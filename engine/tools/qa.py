@@ -5,7 +5,8 @@ Usage: python tools/qa.py <name> <video.mp4> [stemsDir] [--start=S]
 Checks: 1920x1080, 30 fps, H.264 + audio, full decode, frame count, duration vs voice, black frames,
 long frozen stretches, voice sync and completeness (correlation in windows across the whole file),
 loudness and true peak, music/SFX margin under speech (needs stems), mix dropouts,
-subtitles (subs.json matches the authoritative SRT; brand subtitles switched on), stems present and aligned.
+subtitles (subs.json matches the authoritative SRT; brand subtitles switched on; cue timing vs the voice via
+srt_timing.py), font coverage of all on-screen text (font_check.py), stems present and aligned.
 Writes build/<name>-qa.json. Exit 1 if any check FAILs. Visual review of stills is still needed: this
 script cannot judge story, acting or text placement.
 """
@@ -127,6 +128,18 @@ try:
     check("brand subtitles switched on", "subtitles" in comp and ('subStyle="brand"' in comp or 'subStyle="line"' in comp), "CineVideo subtitles + subStyle brand/line")
 except FileNotFoundError as e:
     check("subtitle files", False, str(e))
+
+# subtitle timing vs the voice, and Tamil glyph coverage (tools/srt_timing.py, tools/font_check.py)
+try:
+    import srt_timing, font_check
+    st = srt_timing.check(name)
+    check("subtitle timing matches the voice", st["ok"], "; ".join(st["problems"] + [st["detail"]]))
+    miss, syms, nt = font_check.check(name)
+    check("every character is in the bundled fonts", nt > 0 and not miss, f"missing {' '.join(k.split()[1] + ' ' + k.split()[0] for k in miss)}" if miss else f"{nt} strings covered")
+    if syms:
+        check("symbols/emoji use a system fallback font", False, "".join(k.split()[1] for k in syms) + " (check them in the stills)", warn=True)
+except (FileNotFoundError, ImportError) as e:
+    check("subtitle timing / font coverage", False, f"{type(e).__name__}: {e}")
 
 json.dump({"name": name, "video": video, "results": res}, open(f"build/{name}-qa.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for r in res:
